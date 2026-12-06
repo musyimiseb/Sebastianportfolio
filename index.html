@@ -54,7 +54,6 @@
       --hex-pattern: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='rgba(0,80,150,0.10)' stroke-width='0.8' d='M50,0 L150,0 L200,86.6 L150,173.2 L50,173.2 L0,86.6 Z M50,57.7 L150,57.7 L200,144.3 L150,230.9 L50,230.9 L0,144.3 Z M50,115.4 L150,115.4 L200,202 L150,288.6 L50,288.6 L0,202 Z' transform='translate(0,-57.7)'/%3E%3Ctext x='25' y='40' font-family='monospace' font-size='12' fill='rgba(0,80,150,0.16)'%3Ediv%3C/text%3E%3Ctext x='25' y='70' font-family='monospace' font-size='12' fill='rgba(0,80,150,0.16)'%3E%7B %7D%3C/text%3E%3Ctext x='25' y='100' font-family='monospace' font-size='12' fill='rgba(0,80,150,0.16)'%3Efn()%3C/text%3E%3Ctext x='25' y='130' font-family='monospace' font-size='12' fill='rgba(0,80,150,0.16)'%3E// js%3C/text%3E%3Ctext x='125' y='40' font-family='monospace' font-size='12' fill='rgba(0,80,150,0.16)'%3E.css%3C/text%3E%3Ctext x='125' y='70' font-family='monospace' font-size='12' fill='rgba(0,80,150,0.16)'%3Ehtml%3C/text%3E%3Ctext x='125' y='100' font-family='monospace' font-size='12' fill='rgba(0,80,150,0.16)'%3Econst%3C/text%3E%3Ctext x='125' y='130' font-family='monospace' font-size='12' fill='rgba(0,80,150,0.16)'%3Ereact%3C/text%3E%3C/svg%3E");
     }
 
-    /* reset */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
@@ -121,7 +120,7 @@
     }
     @media (max-width: 640px) { .container { padding: 0 1.25rem; } }
 
-    /* progress */
+  
     .progress {
       position: fixed;
       top: 0; left: 0;
@@ -132,7 +131,7 @@
       transition: width 0.1s linear;
     }
 
-    /* nav */
+
     .nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -236,7 +235,6 @@
 
     .mobile-toggle { display: none; }
 
-    /* sections */
     .section { padding: 5.5rem 0; position: relative; z-index: 1; }
     @media (max-width: 768px) { .section { padding: 4rem 0; } }
 
@@ -271,7 +269,6 @@
       letter-spacing: -0.03em;
     }
 
-    /* hero */
     .hero { padding: 9rem 0 5rem; }
 
     .hero-grid {
@@ -420,157 +417,172 @@
       transform: translateY(-2px);
     }
 
-    /* about */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
+
+    .skill-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
     }
 
-    .about-card {
-      position: relative;
-      padding: 2.25rem 2rem 2.5rem 2.25rem;
-      background: var(--bg-card);
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.95rem;
       border: 1px solid var(--border);
-      border-radius: 2px;
-      transition: border-color 0.35s, background 0.35s;
+      border-radius: 100px;
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      background: transparent;
+      transition: all 0.28s var(--ease);
     }
-    .about-card::before {
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .filter-count {
+      font-size: 0.56rem;
+      opacity: 0.55;
+      transition: opacity 0.28s;
+    }
+    .filter-btn.active .filter-count { opacity: 0.8; }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .skill-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 184px;
+      padding: 1.4rem 1.35rem 1.5rem;
+      background: var(--bg-card);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 0.55s var(--ease),
+        transform 0.55s var(--ease),
+        background 0.3s ease;
+    }
+    .skill-card.in { opacity: 1; transform: none; }
+    .skill-card.is-hidden { display: none; }
+
+    .skill-card::before {
       content: '';
       position: absolute;
       left: 0; top: 0; bottom: 0;
       width: 2px;
       background: var(--accent);
-      border-radius: 2px 0 0 2px;
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.45s var(--ease);
     }
-    .about-card:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-elev);
-    }
+    .skill-card:hover::before { transform: scaleY(1); }
 
-    .about-card-top {
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        220px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--accent) 14%, transparent),
+        transparent 68%
+      );
+      transition: opacity 0.35s ease;
+    }
+    .skill-card:hover { background: var(--bg-elev); }
+    .skill-card:hover::after { opacity: 1; }
+
+    .skill-card-top {
       display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .about-card-num { color: var(--accent); }
-    .about-card-label { color: var(--ink-muted); }
-
-    .about-card h3 {
-      font-family: var(--serif-head);
-      font-size: 1.55rem;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-    .about-card p {
-      font-size: 1.02rem;
-      line-height: 1.75;
-      color: var(--ink-dim);
-    }
-    .about-card p + p { margin-top: 0.85rem; }
-    .about-card strong { color: var(--ink); font-weight: 600; }
-
-    /* skills */
-    .skills-table { border-top: 1px solid var(--border-strong); }
-
-    .skills-header,
-    .skill-row {
-      display: grid;
-      grid-template-columns: 56px 1.35fr 0.9fr 1.5fr 36px;
-      gap: 1.5rem;
       align-items: center;
-      padding: 1.1rem 0.5rem;
-    }
-    .skills-header {
-      border-bottom: 1px solid var(--border);
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.56rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
+    .skill-idx { color: var(--accent); }
+    .skill-tag { color: var(--ink-muted); }
 
-    .skill-row {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.25s, padding 0.3s var(--ease);
-    }
-    .skill-row:hover {
-      background: var(--bg-row);
-      padding-left: 1rem;
-    }
-
-    .skill-num {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
+    .skill-ico {
+      margin-left: auto;
+      font-size: 1.05rem;
       color: var(--ink-muted);
-      transition: color 0.25s;
+      transition: color 0.3s, transform 0.45s var(--ease);
     }
-    .skill-row:hover .skill-num { color: var(--accent); }
-
-    .skill-name {
-      font-family: var(--serif-head);
-      font-size: 1.3rem;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      line-height: 1.1;
-    }
-
-    .skill-cat {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .skill-use {
-      font-family: var(--serif-body);
-      font-size: 0.95rem;
-      color: var(--ink-dim);
-      line-height: 1.4;
-    }
-
-    .skill-icon {
-      font-size: 1.15rem;
+    .skill-card:hover .skill-ico {
       color: var(--accent);
-      text-align: right;
-      transition: transform 0.35s var(--ease);
-    }
-    .skill-row:hover .skill-icon { transform: rotate(-8deg) scale(1.12); }
-
-    @media (max-width: 800px) {
-      .skills-header { display: none; }
-      .skill-row {
-        grid-template-columns: 44px 1fr 32px;
-        gap: 1rem;
-        padding: 1.15rem 0.35rem;
-        align-items: start;
-      }
-      .skill-cat {
-        grid-column: 2;
-        margin-top: -0.35rem;
-      }
-      .skill-use {
-        grid-column: 2;
-        font-size: 0.88rem;
-        margin-top: 0.15rem;
-      }
-      .skill-icon {
-        grid-column: 3;
-        grid-row: 1;
-      }
+      transform: translateY(-2px) scale(1.12);
     }
 
-    /* footer */
+    .skill-title {
+      font-family: var(--serif-head);
+      font-size: 1.26rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .skill-desc {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      transition: color 0.3s;
+    }
+    .skill-card:hover .skill-desc { color: var(--ink-dim); }
+
+    .skill-bar {
+      margin-top: auto;
+      padding-top: 1.1rem;
+    }
+    .skill-bar-track {
+      height: 2px;
+      width: 100%;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .skill-bar-track span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        color-mix(in srgb, var(--accent) 25%, transparent)
+      );
+      transition: width 1s var(--ease) 0.15s;
+    }
+    .skill-card.in .skill-bar-track span { width: var(--lvl); }
+
+    @media (max-width: 520px) {
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: 0; }
+      .skill-bar { padding-top: 1.25rem; }
+    }
+
     .footer {
       margin-top: 4rem;
       padding: 4rem 0 2rem;
@@ -655,7 +667,6 @@
       .footer-contact { flex-direction: column; gap: 0.85rem; }
     }
 
-    /* whatsapp */
     .whatsapp {
       position: fixed;
       bottom: 1.5rem;
@@ -681,9 +692,7 @@
     }
     @media (max-width: 640px) {
       .whatsapp { width: 44px; height: 44px; font-size: 1.05rem; bottom: 1rem; right: 1rem; }
-    }
-
-    /* reveal */
+    
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -693,14 +702,15 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
+      .skill-card { opacity: 1; transform: none; transition: none; }
+      .skill-card::before { transition: none; }
+      .skill-bar-track span { transition: none; width: var(--lvl); }
     }
 
-    /* responsive */
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
       .hero-visual { margin-top: 1rem; }
       .portrait-wrap { width: min(300px, 100%); margin: 0 auto; }
-      .about-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
@@ -746,7 +756,6 @@
 
   <div class="progress" id="progress"></div>
 
-  <!-- nav -->
   <nav class="nav" id="nav">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
@@ -785,7 +794,6 @@
 
   <main>
 
-    <!-- hero -->
     <section class="hero">
       <div class="container">
         <div class="hero-grid">
@@ -822,166 +830,300 @@
         </div>
       </div>
     </section>
-
-    <!-- about -->
-    <section id="about" class="section">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-head-top">
-            <span class="section-num">01</span>
-            <span class="section-label">About</span>
-            <span class="section-meta">Who · Why</span>
-          </div>
-          <h2 class="section-title">The story so far.</h2>
-        </header>
-
-        <div class="about-grid">
-          <article class="about-card reveal">
-            <div class="about-card-top">
-              <span class="about-card-num">001</span>
-              <span class="about-card-label">Mission</span>
-            </div>
-            <h3>What I'm here to do</h3>
-            <p>
-              My mission as a web designer and developer is clear: to take your vision and craft it into stunning, intuitive web experiences. I channel my technical skills into building platforms that don't just look good, but actively drive results and forge strong connections for your business. I truly believe that a well-designed website can open up a world of possibilities for growth and engagement, helping you reach more people far and beyond. Ultimately, I'm here to ensure your online presence is both powerful and effective.
-            </p>
-          </article>
-
-          <article class="about-card reveal">
-            <div class="about-card-top">
-              <span class="about-card-num">002</span>
-              <span class="about-card-label">Off the clock</span>
-            </div>
-            <h3>Away from the laptop</h3>
-            <p>
-              When I'm not bringing digital visions to life, you'll usually find me staying active or out in nature, whether that's hitting the gym, going for a run, or hiking a new trail. There's something incredibly refreshing about disconnecting to recharge. When I'm back at my desk, I love diving into tech reads or experimenting with new code and design ideas just for the joy of building.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- skills -->
+    
     <section id="skills" class="section">
       <div class="container">
         <header class="section-head reveal">
           <div class="section-head-top">
-            <span class="section-num">02</span>
+            <span class="section-num">01</span>
             <span class="section-label">Skills</span>
-            <span class="section-meta">Index · Used for</span>
+            <span class="section-meta" id="skillCount">24 skills · 6 groups</span>
           </div>
           <h2 class="section-title">What I build with.</h2>
         </header>
 
-        <div class="skills-table reveal">
-          <div class="skills-header">
-            <span>Index</span>
-            <span>Name</span>
-            <span>Category</span>
-            <span>Used for</span>
-            <span></span>
-          </div>
+        <div class="skill-filter reveal" id="skillFilter" role="group" aria-label="Filter skills by category">
+          <button class="filter-btn active" data-filter="all">All <span class="filter-count">24</span></button>
+          <button class="filter-btn" data-filter="frontend">Frontend <span class="filter-count">8</span></button>
+          <button class="filter-btn" data-filter="backend">Backend <span class="filter-count">4</span></button>
+          <button class="filter-btn" data-filter="data">Data <span class="filter-count">3</span></button>
+          <button class="filter-btn" data-filter="design">Design <span class="filter-count">3</span></button>
+          <button class="filter-btn" data-filter="tools">Tools <span class="filter-count">4</span></button>
+          <button class="filter-btn" data-filter="ai">AI <span class="filter-count">2</span></button>
+        </div>
 
-          <div class="skill-row">
-            <span class="skill-num">01</span>
-            <span class="skill-name">HTML5</span>
-            <span class="skill-cat">Markup</span>
-            <span class="skill-use">Semantic structure, page foundations</span>
-            <span class="skill-icon"><i class="fab fa-html5"></i></span>
-          </div>
+        <div class="skill-grid" id="skillGrid">
 
-          <div class="skill-row">
-            <span class="skill-num">02</span>
-            <span class="skill-name">CSS3</span>
-            <span class="skill-cat">Styling</span>
-            <span class="skill-use">Layout, typography, responsive rules</span>
-            <span class="skill-icon"><i class="fab fa-css3-alt"></i></span>
-          </div>
+          <article class="skill-card" data-cat="frontend">
+            <div class="skill-card-top">
+              <span class="skill-idx">01</span>
+              <span class="skill-tag">Frontend</span>
+              <span class="skill-ico"><i class="fab fa-html5"></i></span>
+            </div>
+            <h3 class="skill-title">HTML5</h3>
+            <p class="skill-desc">Semantic structure &amp; accessible page foundations</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:95%"></span></div></div>
+          </article>
 
-          <div class="skill-row">
-            <span class="skill-num">03</span>
-            <span class="skill-name">JavaScript</span>
-            <span class="skill-cat">Language</span>
-            <span class="skill-use">Interaction, forms, small animations</span>
-            <span class="skill-icon"><i class="fab fa-js-square"></i></span>
-          </div>
+          <article class="skill-card" data-cat="frontend">
+            <div class="skill-card-top">
+              <span class="skill-idx">02</span>
+              <span class="skill-tag">Frontend</span>
+              <span class="skill-ico"><i class="fab fa-css3-alt"></i></span>
+            </div>
+            <h3 class="skill-title">CSS3</h3>
+            <p class="skill-desc">Layout, typography, responsive rules</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:92%"></span></div></div>
+          </article>
 
-          <div class="skill-row">
-            <span class="skill-num">04</span>
-            <span class="skill-name">React</span>
-            <span class="skill-cat">Framework</span>
-            <span class="skill-use">Interfaces, dashboards, booking flows</span>
-            <span class="skill-icon"><i class="fab fa-react"></i></span>
-          </div>
+          <article class="skill-card" data-cat="frontend">
+            <div class="skill-card-top">
+              <span class="skill-idx">03</span>
+              <span class="skill-tag">Frontend</span>
+              <span class="skill-ico"><i class="fab fa-js"></i></span>
+            </div>
+            <h3 class="skill-title">JavaScript</h3>
+            <p class="skill-desc">Interactivity, DOM, async logic</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:88%"></span></div></div>
+          </article>
 
-          <div class="skill-row">
-            <span class="skill-num">05</span>
-            <span class="skill-name">SQL</span>
-            <span class="skill-cat">Data</span>
-            <span class="skill-use">Queries, admin panels, small databases</span>
-            <span class="skill-icon"><i class="fas fa-database"></i></span>
-          </div>
+          <article class="skill-card" data-cat="frontend">
+            <div class="skill-card-top">
+              <span class="skill-idx">04</span>
+              <span class="skill-tag">Frontend</span>
+              <span class="skill-ico"><i class="fab fa-react"></i></span>
+            </div>
+            <h3 class="skill-title">React</h3>
+            <p class="skill-desc">Interfaces, dashboards, booking flows</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:85%"></span></div></div>
+          </article>
 
-          <div class="skill-row">
-            <span class="skill-num">06</span>
-            <span class="skill-name">Git</span>
-            <span class="skill-cat">Versioning</span>
-            <span class="skill-use">Branches, staging, deploys</span>
-            <span class="skill-icon"><i class="fab fa-git-alt"></i></span>
-          </div>
+          <article class="skill-card" data-cat="frontend">
+            <div class="skill-card-top">
+              <span class="skill-idx">05</span>
+              <span class="skill-tag">Frontend</span>
+              <span class="skill-ico"><i class="fas fa-wind"></i></span>
+            </div>
+            <h3 class="skill-title">Tailwind CSS</h3>
+            <p class="skill-desc">Utility-first styling, rapid UI builds</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:84%"></span></div></div>
+          </article>
 
-         <div class="skill-row">
-            <span class="skill-num">07</span>
-            <span class="skill-name">Render</span>
-            <span class="skill-cat">Hosting</span>
-            <span class="skill-use">Deploys, backend services, env config</span>
-            <span class="skill-icon"><i class="fas fa-cloud-arrow-up"></i></span>
-          </div>
+          <article class="skill-card" data-cat="frontend">
+            <div class="skill-card-top">
+              <span class="skill-idx">06</span>
+              <span class="skill-tag">Frontend</span>
+              <span class="skill-ico"><i class="fas fa-mobile-screen-button"></i></span>
+            </div>
+            <h3 class="skill-title">Responsive Design</h3>
+            <p class="skill-desc">Mobile-first across every breakpoint</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:90%"></span></div></div>
+          </article>
 
-          <div class="skill-row">
-            <span class="skill-num">08</span>
-            <span class="skill-name">MongoDB</span>
-            <span class="skill-cat">Database</span>
-            <span class="skill-use">Collections, documents, app data</span>
-            <span class="skill-icon"><i class="fas fa-leaf"></i></span>
-          </div>
+          <article class="skill-card" data-cat="frontend">
+            <div class="skill-card-top">
+              <span class="skill-idx">07</span>
+              <span class="skill-tag">Frontend</span>
+              <span class="skill-ico"><i class="fas fa-bolt"></i></span>
+            </div>
+            <h3 class="skill-title">Web Animation</h3>
+            <p class="skill-desc">Micro-interactions, scroll reveals, motion</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:78%"></span></div></div>
+          </article>
 
-         <div class="skill-row">
-            <span class="skill-num">09</span>
-            <span class="skill-name">Responsive</span>
-            <span class="skill-cat">Layout</span>
-            <span class="skill-use">Mobile-first across every breakpoint</span>
-            <span class="skill-icon"><i class="fas fa-mobile-alt"></i></span>
-          </div>
+          <article class="skill-card" data-cat="frontend">
+            <div class="skill-card-top">
+              <span class="skill-idx">08</span>
+              <span class="skill-tag">Frontend</span>
+              <span class="skill-ico"><i class="fas fa-universal-access"></i></span>
+            </div>
+            <h3 class="skill-title">Accessibility</h3>
+            <p class="skill-desc">Keyboard paths, contrast, screen readers</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:76%"></span></div></div>
+          </article>
 
-          <div class="skill-row">
-            <span class="skill-num">10</span>
-            <span class="skill-name">Figma</span>
-            <span class="skill-cat">Design</span>
-            <span class="skill-use">Wireframes, mockups, hand-off files</span>
-            <span class="skill-icon"><i class="fab fa-figma"></i></span>
-          </div>
+          <article class="skill-card" data-cat="backend">
+            <div class="skill-card-top">
+              <span class="skill-idx">09</span>
+              <span class="skill-tag">Backend</span>
+              <span class="skill-ico"><i class="fab fa-node-js"></i></span>
+            </div>
+            <h3 class="skill-title">Node.js</h3>
+            <p class="skill-desc">Server logic, APIs, file handling</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:80%"></span></div></div>
+          </article>
 
-          <div class="skill-row">
-            <span class="skill-num">11</span>
-            <span class="skill-name">Canva</span>
-            <span class="skill-cat">Graphics</span>
-            <span class="skill-use">Quick assets, social, favicons</span>
-            <span class="skill-icon"><i class="fas fa-palette"></i></span>
-          </div>
+          <article class="skill-card" data-cat="backend">
+            <div class="skill-card-top">
+              <span class="skill-idx">10</span>
+              <span class="skill-tag">Backend</span>
+              <span class="skill-ico"><i class="fas fa-server"></i></span>
+            </div>
+            <h3 class="skill-title">Express</h3>
+            <p class="skill-desc">Routes, middleware, REST services</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:78%"></span></div></div>
+          </article>
 
-          <div class="skill-row">
-            <span class="skill-num">12</span>
-            <span class="skill-name">Prompt Engineering</span>
-            <span class="skill-cat">AI</span>
-            <span class="skill-use">AI-assisted coding, content, and research</span>
-            <span class="skill-icon"><i class="fas fa-wand-magic-sparkles"></i></span>
-          </div>
+          <article class="skill-card" data-cat="backend">
+            <div class="skill-card-top">
+              <span class="skill-idx">11</span>
+              <span class="skill-tag">Backend</span>
+              <span class="skill-ico"><i class="fas fa-diagram-project"></i></span>
+            </div>
+            <h3 class="skill-title">REST APIs</h3>
+            <p class="skill-desc">Endpoints, JSON, third-party integration</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:82%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="backend">
+            <div class="skill-card-top">
+              <span class="skill-idx">12</span>
+              <span class="skill-tag">Backend</span>
+              <span class="skill-ico"><i class="fas fa-key"></i></span>
+            </div>
+            <h3 class="skill-title">Auth &amp; JWT</h3>
+            <p class="skill-desc">Login flows, sessions, protected routes</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:72%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="data">
+            <div class="skill-card-top">
+              <span class="skill-idx">13</span>
+              <span class="skill-tag">Data</span>
+              <span class="skill-ico"><i class="fas fa-database"></i></span>
+            </div>
+            <h3 class="skill-title">SQL</h3>
+            <p class="skill-desc">Queries, joins, admin panels</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:78%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="data">
+            <div class="skill-card-top">
+              <span class="skill-idx">14</span>
+              <span class="skill-tag">Data</span>
+              <span class="skill-ico"><i class="fas fa-leaf"></i></span>
+            </div>
+            <h3 class="skill-title">MongoDB</h3>
+            <p class="skill-desc">Collections, documents, app data</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:80%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="data">
+            <div class="skill-card-top">
+              <span class="skill-idx">15</span>
+              <span class="skill-tag">Data</span>
+              <span class="skill-ico"><i class="fas fa-sitemap"></i></span>
+            </div>
+            <h3 class="skill-title">Schema Design</h3>
+            <p class="skill-desc">Models, relationships, indexing</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:72%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="design">
+            <div class="skill-card-top">
+              <span class="skill-idx">16</span>
+              <span class="skill-tag">Design</span>
+              <span class="skill-ico"><i class="fab fa-figma"></i></span>
+            </div>
+            <h3 class="skill-title">Figma</h3>
+            <p class="skill-desc">Wireframes, mockups, hand-off files</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:82%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="design">
+            <div class="skill-card-top">
+              <span class="skill-idx">17</span>
+              <span class="skill-tag">Design</span>
+              <span class="skill-ico"><i class="fas fa-pen-ruler"></i></span>
+            </div>
+            <h3 class="skill-title">UI / UX</h3>
+            <p class="skill-desc">Flows, hierarchy, usability decisions</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:76%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="design">
+            <div class="skill-card-top">
+              <span class="skill-idx">18</span>
+              <span class="skill-tag">Design</span>
+              <span class="skill-ico"><i class="fas fa-palette"></i></span>
+            </div>
+            <h3 class="skill-title">Canva</h3>
+            <p class="skill-desc">Quick assets, social, favicons</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:88%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="tools">
+            <div class="skill-card-top">
+              <span class="skill-idx">19</span>
+              <span class="skill-tag">Tools</span>
+              <span class="skill-ico"><i class="fab fa-git-alt"></i></span>
+            </div>
+            <h3 class="skill-title">Git</h3>
+            <p class="skill-desc">Branches, staging, clean history</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:86%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="tools">
+            <div class="skill-card-top">
+              <span class="skill-idx">20</span>
+              <span class="skill-tag">Tools</span>
+              <span class="skill-ico"><i class="fab fa-github"></i></span>
+            </div>
+            <h3 class="skill-title">GitHub</h3>
+            <p class="skill-desc">Pull requests, reviews, CI basics</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:85%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="tools">
+            <div class="skill-card-top">
+              <span class="skill-idx">21</span>
+              <span class="skill-tag">Tools</span>
+              <span class="skill-ico"><i class="fas fa-cloud-arrow-up"></i></span>
+            </div>
+            <h3 class="skill-title">Render</h3>
+            <p class="skill-desc">Deploys, backend services, env config</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:80%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="tools">
+            <div class="skill-card-top">
+              <span class="skill-idx">22</span>
+              <span class="skill-tag">Tools</span>
+              <span class="skill-ico"><i class="fas fa-caret-up"></i></span>
+            </div>
+            <h3 class="skill-title">Vercel</h3>
+            <p class="skill-desc">Preview deploys, custom domains</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:78%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="ai">
+            <div class="skill-card-top">
+              <span class="skill-idx">23</span>
+              <span class="skill-tag">AI</span>
+              <span class="skill-ico"><i class="fas fa-wand-magic-sparkles"></i></span>
+            </div>
+            <h3 class="skill-title">Prompt Engineering</h3>
+            <p class="skill-desc">AI-assisted coding, content, research</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:84%"></span></div></div>
+          </article>
+
+          <article class="skill-card" data-cat="ai">
+            <div class="skill-card-top">
+              <span class="skill-idx">24</span>
+              <span class="skill-tag">AI</span>
+              <span class="skill-ico"><i class="fas fa-robot"></i></span>
+            </div>
+            <h3 class="skill-title">AI Integration</h3>
+            <p class="skill-desc">Chat, content &amp; automation APIs</p>
+            <div class="skill-bar"><div class="skill-bar-track"><span style="--lvl:70%"></span></div></div>
+          </article>
+
+        </div>
+      </div>
     </section>
 
   </main>
-
-  <!-- footer -->
+  
   <footer class="footer">
     <div class="container">
 
@@ -1020,7 +1162,6 @@
     </div>
   </footer>
 
-  <!-- whatsapp -->
   <a class="whatsapp"
      href="https://wa.me/254705976736?text=Hello%20I%20saw%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20services."
      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
@@ -1028,7 +1169,7 @@
   </a>
 
   <script>
-    /* progress */
+    
     const progress = document.getElementById('progress');
     const nav = document.getElementById('nav');
     const onScroll = () => {
@@ -1040,7 +1181,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* mobile menu */
     const mobileToggle = document.getElementById('mobileToggle');
     const navLinks = document.getElementById('navLinks');
     mobileToggle.addEventListener('click', () => {
@@ -1070,7 +1210,6 @@
     });
     setTheme(localStorage.getItem('theme') || 'dark');
 
-    /* reveal */
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
@@ -1080,6 +1219,71 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const skillGrid   = document.getElementById('skillGrid');
+    const skillCards  = skillGrid ? Array.from(skillGrid.querySelectorAll('.skill-card')) : [];
+    const filterBtns  = Array.from(document.querySelectorAll('.filter-btn'));
+    const countEl     = document.getElementById('skillCount');
+    let revealTimers  = [];
+
+    function playCards() {
+      revealTimers.forEach(clearTimeout);
+      revealTimers = [];
+
+      const shown = skillCards.filter(c => !c.classList.contains('is-hidden'));
+
+      shown.forEach(c => c.classList.remove('in'));
+      void skillGrid.offsetWidth; /* force reflow so the transition restarts */
+
+      shown.forEach((c, i) => {
+        revealTimers.push(setTimeout(() => c.classList.add('in'), i * 45));
+      });
+    }
+
+    function applyFilter(cat) {
+      skillCards.forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.classList.toggle('is-hidden', !show);
+      });
+
+      const n = skillCards.filter(c => !c.classList.contains('is-hidden')).length;
+      countEl.textContent = n + (n === 1 ? ' skill' : ' skills');
+
+      playCards();
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('active')) return;
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter(btn.dataset.filter);
+      });
+    });
+
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection && skillCards.length) {
+      const sio = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            playCards();
+            sio.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      sio.observe(skillsSection);
+    }
+
+  
+    if (skillGrid) {
+      skillGrid.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.skill-card');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    }
   </script>
 </body>
 </html>
